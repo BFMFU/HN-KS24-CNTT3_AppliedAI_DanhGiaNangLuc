@@ -70,9 +70,6 @@ Content-Type: application/json
 - Lỗi HTTP, mất kết nối và timeout trả `503 AI_UNAVAILABLE`. Riêng 429 còn một lần thử lại, lấy thời gian chờ từ `Retry-After` với mức trần 3 giây. Header thiếu hoặc không đọc được dùng thời gian chờ 0 giây. Thông báo lỗi dùng nội dung cố định.
 - Cache kết quả thành công trong 10 phút theo tiêu đề và nội dung đã bỏ khoảng trắng hai đầu và chuẩn hóa chữ thường. Nội dung ticket chỉ nằm trong tin `user`. Phản hồi vẫn phải qua kiểm tra ID.
 
-### Một lần AI (trợ lý lập trình) gợi ý sai và bạn phát hiện ra
-
-Lần biên dịch đầu của lượt này phát hiện nhánh lấy cache trả `TriageResponse` ngay trong hàm `compute`, nơi Java yêu cầu `CachedResult`. Codex đổi nhánh đó để giữ lại bản ghi cache, rồi lấy `response()` sau `compute`. Việc tôi tự phát hiện hoặc kiểm tra lại lỗi này: [chờ tôi xác nhận].
 
 ## 4. Kết quả kiểm chứng
 
